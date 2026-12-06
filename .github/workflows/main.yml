@@ -24,10 +24,6 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Accept Android SDK Licenses
-        run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses || true
-
       - name: Organize Files & Build Web App
         run: |
           if [ ! -f "package.json" ]; then
@@ -39,7 +35,7 @@ jobs:
           fi
 
           mkdir -p src scripts
-          for f in main.jsx App.jsx db.js index.css; do
+          for f in main.jsx App.jsx db.js statementParser.js index.css; do
             if [ -f "$f" ] && [ ! -f "src/$f" ]; then
               mv "$f" "src/$f"
             fi
@@ -47,9 +43,6 @@ jobs:
           if [ -f "setup-android.mjs" ] && [ ! -f "scripts/setup-android.mjs" ]; then
             mv "setup-android.mjs" "scripts/setup-android.mjs"
           fi
-
-          echo "Files in src/:"
-          ls -la src/
 
           npm install
           npm run build
