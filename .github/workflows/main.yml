@@ -28,22 +28,37 @@ jobs:
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: Build Web App & Sync Capacitor Android
+      - name: Organize Files & Build Web App
         run: |
           if [ ! -f "package.json" ]; then
             FOUND_DIR=$(find . -maxdepth 2 -name "package.json" -printf '%h\n' | head -n 1)
             if [ -n "$FOUND_DIR" ]; then
-              echo "Moving project files from $FOUND_DIR to root..."
               shopt -s dotglob
               mv "$FOUND_DIR"/* .
             fi
           fi
+
+          mkdir -p src scripts
+          for f in main.jsx App.jsx db.js index.css; do
+            if [ -f "$f" ] && [ ! -f "src/$f" ]; then
+              mv "$f" "src/$f"
+            fi
+          done
+          if [ -f "setup-android.mjs" ] && [ ! -f "scripts/setup-android.mjs" ]; then
+            mv "setup-android.mjs" "scripts/setup-android.mjs"
+          fi
+
+          echo "Files in src/:"
+          ls -la src/
+
           npm install
           npm run build
           if [ ! -d "android" ]; then
             npx cap add android
           fi
-          node scripts/setup-android.mjs
+          if [ -f "scripts/setup-android.mjs" ]; then
+            node scripts/setup-android.mjs
+          fi
           npx cap sync android
 
       - name: Compile Installable Debug APK
