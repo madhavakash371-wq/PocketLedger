@@ -1,37 +1,50 @@
-# PocketLedger – Android APK Cloud Builder
+PocketLedger — Smart Android Finance & Voice Expense Tracker 📱💰
 
-Personal monthly expense & income tracker with **UPI / Card / Cash** tagging, **Voice Memo** audio references, **Custom Period Reports (CSV export)**, **Offline IndexedDB phone storage**, and **Gemini AI Financial Insights**.
+PocketLedger is a mobile-first personal finance tracker built with React, Tailwind CSS, and Capacitor for Android. Designed with Material 3 aesthetics, it helps you track monthly incomes and expenses, categorize transactions by payment mode (UPI, Card, or Cash), attach optional voice memo references, generate custom date-range reports, and unlock Gemini AI Financial Insights.
 
----
+✨ Key Features
 
-## How to Build Your `.apk` Automatically on GitHub (No Android Studio Needed)
+📊 Monthly Cash Flow Dashboard: Track monthly balance, total income, and expenses at a glance with quick month-by-month navigation.
 
-### Step 1: Create a New GitHub Repository
-1. Log in to [GitHub](https://github.com) and go to **[github.com/new](https://github.com/new)**.
-2. Repository name: `pocketledger-apk`
-3. Visibility: **Public** (free unlimited GitHub Actions minutes) or **Private**.
-4. Leave *"Add a README"* unchecked and click **Create repository**.
+💳 Payment Mode Tracking: Tag every transaction with UPI, Card, or Cash and filter your ledger by payment mode or transaction type.
 
-### Step 2: Upload These Files
-1. Extract this `.zip` file into a folder on your computer or phone.
-2. On your new GitHub repository page, click **"uploading an existing file"**.
-3. Drag and drop **all extracted files and folders** (`package.json`, `capacitor.config.json`, `index.html`, `src/`, `scripts/`, `.github/`, etc.) into the upload box and click **Commit changes**.
+🎙️ Voice Memo References: Record compressed, up-to-45-second voice notes directly inside any transaction for quick context—and play them back inline from your feed.
 
-> **Important Tip if uploading via Web Browser:**
-> Windows/Mac/Android sometimes hide folders starting with a dot (`.github`).
-> After committing, click the **Actions** tab at the top of your GitHub repo:
-> - If you see **"Build Android APK"** running (yellow spinning dot), you are all set!
-> - If the **Actions** tab asks to set up a workflow, click **"set up a workflow yourself"**, delete the template text, paste the contents of **`workflow-backup.yml`**, and click **Commit changes**.
+📅 Custom Period Reports & CSV Export: Select presets (This Month, Last Month, Last 7 Days, Last 3 Months) or custom start/end dates to analyze spending breakdowns and export .csv spreadsheets.
 
-### Step 3: Download & Install `PocketLedger.apk`
-1. Open the **Actions** tab in your GitHub repository.
-2. Wait ~2.5 to 3 minutes for **Build Android APK** to turn green (✅).
-3. Click on the completed workflow run, scroll down to **Artifacts**, and download **`PocketLedger-Android-APK`**.
-4. Extract that downloaded zip on your Android phone and tap **`PocketLedger.apk`** to install!
+✨ Gemini AI Financial Advisor: Get personalized financial health scores, UPI vs. Card/Cash habit observations, spending trend analysis, and actionable saving tips powered by Google Gemini.
 
----
+🔒 Offline-First Local Storage: Stores your ledger and audio notes privately on your device (IndexedDB) with full JSON backup & restore support.
 
-## Setting Up AI Financial Insights on Your Phone
-1. Open **PocketLedger** on your Android phone.
-2. Tap the **Settings (⚙️)** icon in the top-right corner.
-3. Paste your free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) and tap **Save API Key**.
+🚀 Automated Android APK Build (GitHub Actions)
+
+This repository is pre-configured with a GitHub Actions CI workflow (.github/workflows/build-apk.yml) that automatically builds an installable Android .apk in the cloud—no local Android Studio installation required!
+
+How to Download & Install the APK:
+
+Push or upload all repository files to your GitHub repository (main or master branch).
+
+Click the Actions tab at the top of your GitHub repository.
+
+Select the Build Android APK workflow run and wait ~2–3 minutes for the green checkmark (✅).
+
+Scroll down to the Artifacts section at the bottom of the summary page and download PocketLedger-Android-APK.
+
+Extract the .zip file on your Android phone and tap PocketLedger.apk to install! (Allow "Install from Unknown Sources" if prompted).
+
+Note: If you uploaded files via drag-and-drop in the browser and .github/workflows/build-apk.yml was skipped because .github is a hidden folder, go to Actions → set up a workflow yourself, paste the contents of workflow-backup.yml, and commit!
+
+🔑 Setting Up Gemini AI Insights
+
+To keep your API key private and out of source code:
+
+Get a free Gemini API key from Google AI Studio.
+
+Open PocketLedger on your Android phone and tap the Settings (⚙️) icon in the top bar.
+
+Paste your Gemini API key and save.
+
+Go to the Reports & AI tab, select any date range, and tap Get AI Financial Insights!
+
+(Even without an API key, PocketLedger includes a built-in offline smart analyzer so you always get instant period summaries).
+
